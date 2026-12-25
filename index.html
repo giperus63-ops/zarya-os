@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="amber">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЗАРЯ-16 · концептуальная ОС</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070d12'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' transform='rotate(45 16 16)' fill='none' stroke='%23ffb454' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═══════════ ФАЗА 0 · ЗАГРУЗЧИК ═══════════ -->
+<div id="boot">
+  <pre id="bootLog"></pre>
+  <div id="bootLogo" class="hidden">
+    <div class="bl-mark">ЗАРЯ–16</div>
+    <div class="bl-sub">операционная система · сборка 16.3 «космос» · НИИ «вектор»</div>
+    <div class="bl-bar"><i id="bootBar"></i></div>
+  </div>
+  <div class="boot-hint">любая клавиша — пропустить загрузку</div>
+</div>
+
+<!-- ═══════════ ФАЗА 1 · ВХОД ═══════════ -->
+<div id="login" hidden>
+  <div class="stars s1"></div><div class="stars s2"></div><div class="lg-glow"></div>
+  <div class="lg-clock">
+    <div class="lg-cap">◈ ЗАРЯ-16 · пост 01 · требуется вход</div>
+    <div id="lgTime">00:00</div>
+    <div id="lgDate"></div>
+  </div>
+  <div class="lg-card">
+    <div class="lg-lab">профиль оператора</div>
+    <div id="lgAvatars"></div>
+    <input id="lgName" maxlength="16" placeholder="имя оператора" autocomplete="off" spellcheck="false">
+    <button id="lgEnter" class="btn btn-acc">ВОЙТИ
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <div class="lg-hint">ENTER — подтверждение</div>
+  </div>
+</div>
+
+<!-- ═══════════ ФАЗА 2 · ПИТАНИЕ ═══════════ -->
+<div id="power" hidden>
+  <div id="powerMsg"></div>
+  <button id="powerBtn" class="btn btn-power" hidden>◈ ВКЛЮЧИТЬ</button>
+</div>
+
+<!-- ═══════════ ФАЗА 3 · РАБОЧИЙ СТОЛ ═══════════ -->
+<div id="desktop" hidden>
+  <canvas id="wallpaper"></canvas>
+  <div class="fx-scan"></div><div class="fx-vig"></div>
+
+  <div id="desktopIcons"></div>
+  <div id="windows"></div>
+  <div id="toasts"></div>
+
+  <!-- меню «пуск» -->
+  <div id="startMenu" class="hidden">
+    <div class="sm-head">
+      <span class="sm-logo">◈</span>
+      <div><b>ЗАРЯ-16</b><span id="smUser">оператор</span></div>
+    </div>
+    <div id="smApps"></div>
+    <div class="sm-foot">
+      <button id="smReboot">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        перезагрузка</button>
+      <button id="smOff">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v8"/><path d="M6.2 6.5a8 8 0 1 0 11.6 0"/></svg>
+        выключение</button>
+    </div>
+  </div>
+
+  <div id="ctxMenu" class="hidden"></div>
+
+  <!-- панель задач -->
+  <div id="taskbar">
+    <button id="startBtn"><span class="sb-mark">◈</span>ПУСК</button>
+    <div id="taskItems"></div>
+    <div id="tray">
+      <button id="traySound" title="звук вкл/выкл"></button>
+      <div id="tbClockWrap"><div id="tbClock">00:00</div><div id="tbDate"></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/core/system.js"></script>
+<script src="js/core/windows.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/boot.js"></script>
+<script src="js/apps/terminal.js"></script>
+<script src="js/apps/notes.js"></script>
+<script src="js/apps/files.js"></script>
+<script src="js/apps/monitor.js"></script>
+<script src="js/apps/synth.js"></script>
+<script src="js/apps/paint.js"></script>
+<script src="js/apps/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
